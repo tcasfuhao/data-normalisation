@@ -36,7 +36,7 @@ eaf_tier: all
 logs_dir: logs
 
 # Current default policy for ASR training text.
-remove_bracketed_text: true  # Remove complete, balanced [], (), {}, and <> spans, including nested spans. Go to line 341 in scripts/normalise_data.py to add more bracket types if needed.
+remove_bracketed_text: false  # Remove complete, balanced [], (), {}, and <> spans, including nested spans. Go to line 341 in scripts/normalise_data.py to add more bracket types if needed.
 remove_chars: true # Remove all characters in chars_to_remove below
 replace_sequences: true # Replace multi-character sequences with single-character symbols, as defined in sequence_replacements below
 lowercase_text: false
@@ -86,13 +86,24 @@ chars_to_remove: # When remove_chars is true, these characters will be removed f
   - ":"
   - ";"
   - "ʰ"
+  - "("
+  - ")"
+  - "["
+  - "]"
+  - "{"
+  - "}"
 
 # Multi-character transcription symbols can be made single-character here.
 # Format: "source=>target"
 sequence_replacements:
   - "tsʰ=>ƾ"
-  - "ʈʂʰ=>ƪ"
+  - "ts=>ƻ"
   - "tɕʰ=>ƫ"
+  - "tɕ=>Ƽ"
+  - "tʂʰ=>ƽ"
+  - "tʂ=>ƿ"
+  - "ʈʂʰ=>ƪ"
+  - "ʈʂ=>ƛ"
   - "tʰ=>þ"
   - "kʰ=>ƙ"
   - "pʰ=>ƥ"
@@ -113,31 +124,31 @@ tone_replacements:
   # - "55=>H"
 
 # In the following: H = high, M = mid, L = low, Q = mid-rising, B = low-rising, E = low-mid
-  - "˥=>H"
-  - "˧=>M"
-  - "˩=>L"
-  - "˧˥=>Q"
-  - "˩˥=>B"
-  - "˩˧=>E"
+  # - "˥=>H"
+  # - "˧=>M"
+  # - "˩=>L"
+  # - "˧˥=>Q"
+  # - "˩˥=>B"
+  # - "˩˧=>E"
 
 # In the following: H = high, M = mid, L = low, Q = mid-rising, B = low-rising, E = low-mid
-  # - "ɯ́=>ɯR"
-  # - "ú=>uR"
-  # - "ú=>uR"
-  # - "ü=>υ"
-  # - "ù́=>uB"
-  # - "ù́́=>uB"
-  # - "ù́=>uB"
-  # - "ɤ́=>ɤR"
-  # - "ɤ́́=>ɤR"
-  # - "ó=>oR"
-  # - "ó=>oR"
-  # - "í=>iR"
-  # - "í=>iR"
-  # - "á=>aR"
-  # - "á=>aR"
-  # - "à=>aF"
-  # - "é=>eR"
-  # - "é=>eR"
-  # - "ɛ̃=>ɛN"
-  # - "h́=>h"
+  - "ɯ́=>ɯR"
+  - "ú=>uR"
+  - "ú=>uR"
+  - "ü=>υ"
+  - "ù́=>uB"
+  - "ù́́=>uB"
+  - "ù́=>uB"
+  - "ɤ́=>ɤR"
+  - "ɤ́́=>ɤR"
+  - "ó=>oR"
+  - "ó=>oR"
+  - "í=>iR"
+  - "í=>iR"
+  - "á=>aR"
+  - "á=>aR"
+  - "à=>aF"
+  - "é=>eR"
+  - "é=>eR"
+  - "ɛ̃=>ɛN"
+  - "h́=>h"
